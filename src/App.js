@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from 'react';
+
 import Header from './components/Header';
 import FocusSelector from './components/FocusSelector';
 import CounterCard from './components/CounterCard';
@@ -7,28 +7,64 @@ import GoalInput from './components/GoalInput';
 import ProgressMessage from './components/ProgressMessage';
 import Footer from './components/Footer';
 
-function App() {
-  const [count, setCount] =useState(0);
-  const [goal, setGoal] = useState(5);
-  const [subject, setSubject] = useState("React");
+import useLocalStorage from './hooks/useLocalStorage';
 
-  const increase = () => setCount(count+1);
-  const decrease = () => setCount(count-1);
-  const reset = () => setCount(0);
+function App() {
+  const [count, setCount] = useLocalStorage('study-count', 0);
+  const [goal, setGoal] = useLocalStorage('study-goal', 5);
+  const [subject, setSubject] = useLocalStorage('study-subject', 'React');
+
+  const increase = () => {
+    setCount(prev => prev + 1);
+  };
+
+  const decrease = () => {
+    setCount(prev => Math.max(0, prev - 1));
+  };
+
+  const reset = () => {
+    setCount(0);
+  };
+
   return (
     <div className="app">
       <Header />
 
-      <FocusSelector subject={subject} setSubject={setSubject} />
+      <main className="dashboard">
+        <section className="dashboard-intro">
+          <p className="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+          <h2>Make every session count.</h2>
+          <p>Stay consistent, track your progress and reach your goals.</p>
+        </section>
 
-      <CounterCard current={count} increase={increase}decrease={decrease} reset={reset} />
+        <section className="dashboard-grid">
+          <FocusSelector
+            subject={subject}
+            setSubject={setSubject}
+          />
 
-      <GoalInput goal={goal} setGoal={setGoal} />
+          <CounterCard
+            current={count}
+            increase={increase}
+            decrease={decrease}
+            reset={reset}
+          />
 
-      <ProgressMessage count={count} goal={goal} subject={subject} />
+          <GoalInput
+            goal={goal}
+            setGoal={setGoal}
+          />
+
+          <ProgressMessage
+            count={count}
+            goal={goal}
+            subject={subject}
+          />
+        </section>
+      </main>
 
       <Footer />
-    </div> 
+    </div>
   );
 }
 

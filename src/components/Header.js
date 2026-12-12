@@ -1,11 +1,21 @@
 const Header = () => {
-    return (
-        <header className="header">
-            <img src="/time-to-study.png" alt="Study Icon" />
-            <h1>Study Session Tracker</h1>
-            <p>Track your daily learning progress </p>
-        </header>
-    );
+  return (
+    <header className="header">
+      <div className="header-brand">
+        <img
+          src="/time-to-study.png"
+          alt="Study Session Tracker logo"
+        />
+
+        <span>StudySpace</span>
+      </div>
+
+      <div className="header-content">
+        <h1>Study Session Tracker</h1>
+        <p>Your progress starts with one session.</p>
+      </div>
+    </header>
+  );
 };
 
 export default Header;
